@@ -167,9 +167,8 @@ tests/test_smoke.py       冒烟测试
 
 * 代码与文档为原创（MIT）。其中涉及的游戏内部数值、材质参数与 4 张贴图是从
   **Phigros 4.1.0.1（Android, arm64）** 的安装包里读出的，用于**互操作与逆向研究**；
-  这些素材的版权归 **Pigeon Games / Phigros 开发组**，本仓库不以素材作为主要交付物，
-  也不代表官方立场。若版权方有异议，删掉 `assets/block/` 里的贴图即可——代码会退回
-  程序化噪声（观感不同但能跑）。
+  这些素材的版权归 **Pigeon Games / Phigros 开发组**，不在 MIT 范围内，详见
+  [THIRD_PARTY.md](THIRD_PARTY.md)。删掉 `assets/block/` 即可退回程序化噪声（观感不同但能跑）。
 * 示例数据 `examples/sample_blocks.json` 为人工合成，不含任何官方谱面内容。
 
 ## 协议

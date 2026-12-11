@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
---------------------------------------------------------------------
-Third-party assets
---------------------------------------------------------------------
-assets/block/*.npy and the numbers inside assets/block/materials.json were
-extracted from the Phigros (4.1.0.1, Android arm64) installation package for
-interoperability and reverse-engineering study. Those assets remain the
-property of Pigeon Games / the Phigros developers and are NOT covered by the
-MIT license above. Remove the assets/block/ directory to fall back to
-procedural noise.
