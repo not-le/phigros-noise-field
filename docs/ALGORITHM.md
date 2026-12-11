@@ -119,6 +119,31 @@ t ≥ disappearTime               → None
 内部坐标一律用 **GLSL uv**：`u = (x+0.5)/W`、`v = 1 - (y+0.5)/H`（v 向上），
 这样每条公式都能和 shader 行号一一对应；只在采样时换算成 numpy 的行号。
 
+## 5.5 扭曲（位移场）到底作用在哪几处采样
+
+位移场 `par` 由 ``_displace_field()`` 算出：用 `BlockNoise1` 双 tap
+（`dir·A` 与 `0.83·(-dir.y, dir.x)·A`，`A = _Time.x·_DisplaceSpeed`，`_Time.x = t/20`）
+取两个值相减得到二维位移向量，再乘各自的 strength。它**只改层内部的采样坐标**，
+一共三处（外加 disabled 层一处）：
+
+| # | 位置 | 被位移的东西 | 参数（materials.json 真值） |
+|---|---|---|---|
+| 1 | `block_compose_pass0` | **compose 掩码**的采样 uv → 实心区/洞的边界被撕开 | `_DisplaceSpeed 2.59`、`_DisplaceStrength 0.10` |
+| 2 | `active_block` 的 scene 采样 | 取色用的 1/8 马赛克副本 → 红区里"流动的像素画" | `_DisplaceSpeed 1.5`、`_DisplaceStrength 0.15` |
+| 3 | `active_block` 的 spark 采样 | 白点/星屑的位置 | `_SparkDisplaceIntensity 2.39` |
+| 4 | `preview_fill`（appear/disable 的淡红层） | 淡红层内部的颗粒采样 | 同 2 |
+
+**没有任何一处作用于 `dst`（传进来的画面）**：
+
+* 位移只发生在"我要从哪读"这一步，读到的结果作为**颜色/掩码**参与合成；
+* 所以"哪些部分被扭曲"= 掩码覆盖到的那部分像素（由 `blockAreaList` 决定），
+  与画面上是曲绘、音符还是 UI 无关；
+* 官方这么做也不需要谱面里"哪里是音符"的信息——它是屏幕空间后处理，位移场是时间驱动的
+  全局噪声场，作用范围由块遮罩限定。
+
+想让**曲绘本身几何变形**（整屏波涌/液化的效果），噪域不提供；那是关卡后处理链
+（Glitch / GlitchDog / RGBShift 等）的活。
+
 ## 6. 采样器约定（`field._sample` / `_mirror_uv`）
 
 | 贴图 | 尺寸 | Filter | Wrap |
