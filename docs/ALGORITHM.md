@@ -34,6 +34,34 @@ t ≥ disappearTime               → None
 `px = P.x * W`、`py = (1 - P.y) * H`。缩放围绕 `anchor`、旋转围绕 `anchor`，
 两者都在"屏幕百分比"空间里做，所以同一份几何在不同分辨率下形状一致。
 
+## 1.5 覆盖判定：哪些像素会被处理
+
+**完全不看画面内容**——不是图像识别，是谱面几何的遮罩。判定链（每帧、逐像素）：
+
+1. **块四边形**：`topRightPercentage` / `bottomLeftPercentage` 加该时刻的
+   move/scale/rotate 事件 → 屏幕四边形（百分比 × 分辨率）。
+2. **相位**（`block_state`）：
+   | 时间段 | 进哪条通路 | 可见效果 |
+   |---|---|---|
+   | `appearTime`–`enableTime` | ready RT | 未生效：无实心红场，只有很淡的分层 |
+   | `enableTime`–`disableTime` | normal / subtract RT | 实心红场 + 颗粒 + spark |
+   | `disableTime`–`disappearTime` | disabled RT | 淡红残影（有 fade 权重） |
+   | 其它 | 不画 | 一个像素都不动 |
+3. **compose 掩码**（在 **1/8 屏分辨率**上算，因为官方 RT 是 `Screen/8`）：
+   `pass0 = |subtract − normal|`（对称差 → `isSubtract` 块在这里把普通块挖成洞），
+   再过阈值（`_ClampThresholdLow/High`）。边界因此带 ~8 px 台阶。
+4. **边缘带**：`effect = dilate9(compose)@2×1/8 − compose` —— 只覆盖"边界一圈"，
+   给描边/撕边用；内部是填充 + 颗粒，两者强度分别由 `_FillOpacity` / `_EdgeOpacity` 决定。
+5. **16:9 裁边**：官方 shader 自带 `discard`：`|x − W/2| > 0.8889·H` 的像素直接丢弃，
+   所以超宽屏（20:9 手机）左右两侧不会有噪域。
+6. **最终 alpha**：
+   `alpha = clamp((compose·_FillOpacity + effect·_EdgeOpacity) · has_fill · keep)`；
+   `alpha = 0` 的像素输出**逐字节等于原帧**。
+7. **边界不是几何直边**：compose 的采样 UV 被位移场推过
+   （`uv = p + par·_DisplaceStrength`，`par` 来自 `BlockNoise1` 双 tap），所以可见边界是
+   抖动/撕裂的。实测：单个 25% 面积的块 → 实际改动 **26.3–27.6%** 的像素，
+   边界外扩 30–60 px @1080p（位移场 + 边缘带，不是误差）。
+
 ## 2. 四个低分辨率 RT（`1/8` 屏幕）
 
 `BlockRender.Start` 用 `CreateRenderTexture(Screen.width >> 3, Screen.height >> 3, …)`
