@@ -32,6 +32,7 @@ def main() -> int:
     ap.add_argument("--size", default="960x540")
     ap.add_argument("--blocks", default=os.path.join(HERE, "sample_blocks.json"))
     ap.add_argument("--out", default=os.path.join(HERE, "..", "out", "clip.mp4"))
+    ap.add_argument("--gpu", action="store_true", help="用 GPU 路径（需要 PyOpenGL）")
     a = ap.parse_args()
 
     w, h = (int(x) for x in a.size.lower().split("x"))
@@ -40,7 +41,13 @@ def main() -> int:
     blocks = data.get("blockAreaList", data)
 
     base = make_background(w, h)
-    renderer = NF.make_renderer(blocks)
+    if a.gpu:
+        from noisefield.gpu import GPURenderer
+        gpu = GPURenderer(w, h)
+        draw = lambda t: gpu.render(base, t, blocks=blocks)      # noqa: E731
+    else:
+        renderer = NF.make_renderer(blocks)
+        draw = lambda t: renderer.draw(base.copy(), t)           # noqa: E731
     n = max(1, int(round((a.t1 - a.t0) * a.fps)))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
 
@@ -53,8 +60,7 @@ def main() -> int:
         seq_dir = os.path.splitext(a.out)[0]
         os.makedirs(seq_dir, exist_ok=True)
         for i in range(n):
-            t = a.t0 + i / a.fps
-            Image.fromarray(renderer.draw(base.copy(), t)).save(
+            Image.fromarray(draw(a.t0 + i / a.fps)).save(
                 os.path.join(seq_dir, "frame_%04d.png" % i))
         print("[clip] 未安装 PyAV，已输出 %d 张 PNG → %s" % (n, os.path.abspath(seq_dir)))
         return 0
@@ -65,14 +71,16 @@ def main() -> int:
     stream.pix_fmt = "yuv420p"
     stream.options = {"crf": "18", "preset": "medium"}
     for i in range(n):
-        t = a.t0 + i / a.fps
-        frame = renderer.draw(base.copy(), t)
+        frame = draw(a.t0 + i / a.fps)
         for pkt in stream.encode(av.VideoFrame.from_ndarray(frame, format="rgb24")):
             container.mux(pkt)
     for pkt in stream.encode(None):
         container.mux(pkt)
     container.close()
-    print("[clip] %d 帧  %.2f–%.2f s  →  %s" % (n, a.t0, a.t1, os.path.abspath(a.out)))
+    print("[clip] %d 帧  %.2f–%.2f s  (%s)  →  %s"
+          % (n, a.t0, a.t1, "GPU" if a.gpu else "CPU", os.path.abspath(a.out)))
+    if a.gpu:
+        gpu.close()
     return 0
 
 
