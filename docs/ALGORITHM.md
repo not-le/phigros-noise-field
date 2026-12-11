@@ -111,9 +111,35 @@ RT 里只有 `effectRT` 是 Bilinear，其余全部 Point（`CreateRenderTexture
 * 索引网格、仿射变换矩阵、噪波源图各自有 LRU 缓存，预算按像素数计。
 * 因为所有中间量都是 float32 且运算顺序固定，同一输入重复渲染**逐字节一致**。
 
-## 8. 与 GPU 路径的关系
+## 8. GPU 路径
 
-`field_gpu.py` 用同一套公式生成 GLSL（uniform 名与官方一致），并提供 numpy 参考实现
-用于对拍。`gpu_inputs(t, groups, w, h)` 返回 `(uniform 字典, 贴图数组)`，可以自己接
-OpenGL / Vulkan / WebGL。CPU 路径与 GPU 路径的目标是"同输入同输出"，
-现有对拍误差主要来自半浮点 RT（官方 `R16G16B16A16_SFloat`）。
+GPU 版把「全屏合成」这一段（上面第 5 节的 1–7 步）搬进一个全屏片元着色器，其余留在 CPU：
+
+```
+CPU                                   GPU（1 个全屏三角形，fragment = Unlit/ActiveBlock）
+block_groups()   块几何 + 事件采样      u_mask      compose / preview 掩码
+_rasterize       1/8 屏 6 张掩码 RT     u_effect    EdgeMask（2×1/8 屏，已膨胀）
+block_compose_*  两 Pass               u_ready / u_disn / u_diss
+edge_mask        9 邻域膨胀             u_scene     当前帧（内部 glCopyTexSubImage2D）
+gpu_inputs()     打成 uniform/纹理包    u_displace / u_spark / u_noise
+                                        → Blend SrcAlpha OneMinusSrcAlpha
+```
+
+对应实现：
+
+| 文件 | 内容 |
+|---|---|
+| `noisefield/gpu.py` | `GPURenderer`：帧缓冲、上传掩码、`glReadPixels` 读回 |
+| `noisefield/field_gl.py` | `GLBlockField`：`Unlit/ActiveBlock` 的 GLSL 实现（含 disable/preview Pass） |
+| `noisefield/glctx.py` | 离屏上下文（Windows/WGL，纯 ctypes，不用 glfw/moderngl） |
+| `noisefield/field_gpu.py` | 掩码链的 GLSL 版（`GLBlockMasks`，可选；亚像素与 CPU 差 1 texel） |
+
+两个约定要注意：
+
+* **行序**：CPU 的掩码数组第 0 行是画面顶部，GLSL 里 uv 的 `v=0` 是画面底部，所以上传前
+  要把 1/8 屏数组 `flipud` 一次（`gpu.py::_flip_low_res`）；帧本身也是「上传前翻、读回后翻」。
+* **`_Time.x`**：位移场用 `t/20`（Unity 的 `_Time`），白扫光/spark 用 `t`，和 CPU 一致。
+
+CPU 与 GPU 的输出结构、亮度、颜色一致，但颗粒/马赛克的取样点位不同（CPU 用
+numpy/cv2 `remap`，GPU 用 `texelFetch`，放大到全屏后不是逐像素对齐），1080p 平均差约
+13/255。要逐像素一致请用 CPU 路径；要帧率请用 GPU 路径（1080p 常见规模 70–100 fps）。

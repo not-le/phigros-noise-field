@@ -6,9 +6,14 @@
 把谱面里顶层的 **`blockAreaList`（噪域 / 红区）** 渲染成屏幕上的红雾、颗粒、
 闪光与描边遮罩，并叠加到任意 RGB 帧上。
 
-纯 CPU 实现（`numpy` + `Pillow`，可选 `opencv-python` 加速），**不依赖任何渲染器主干**：
-输入是一帧 `(H, W, 3) uint8`，输出还是同一帧，适合接进自己的播放器 / 录屏 / 预览工具。
-实时出片建议走 GPU（见 [性能](#性能)）。
+两条路径，**都不依赖任何渲染器主干**，输入是一帧 `(H, W, 3) uint8`、输出还是同一帧：
+
+| 路径 | 依赖 | 用途 | 1080p 耗时（常见规模） |
+|---|---|---|---|
+| **CPU** `make_renderer` | `numpy` + `Pillow` | 对拍、截图、逐像素回归 | 0.08–1.3 s/帧 |
+| **GPU** `GPURenderer` | `PyOpenGL` | 实时出片 | **10–15 ms/帧（70–100 fps）** |
+
+GPU 路径把低分辨率掩码留在 CPU（3.4 ms）、全屏合成搬进一个片元着色器（≈6.9 ms）。
 
 ![预览](docs/preview.png)
 
@@ -31,10 +36,11 @@
 ## 安装
 
 ```bash
-git clone https://github.com/<your-name>/phigros-noise-field.git
+git clone https://github.com/not-le/phigros-noise-field.git
 cd phigros-noise-field
 pip install numpy pillow            # 必需
-pip install opencv-python-headless  # 可选：remap/缩放快 ~10 倍
+pip install PyOpenGL                # GPU 路径（实时）需要
+pip install opencv-python-headless  # 可选：CPU 路径 remap/缩放快 ~10 倍
 pip install av                      # 可选：examples/render_clip.py 直接出 mp4
 ```
 
@@ -77,10 +83,22 @@ for i in range(300):
     frame = r.draw(frame, t=i / 60.0)        # 原地绘制并返回
 ```
 
+GPU 路径（实时）：
+
+```python
+from noisefield import GPURenderer
+
+with GPURenderer(1920, 1080) as r:            # 内部自己建离屏 GL 上下文
+    frame = r.render(frame, t=12.5, blocks=blocks)   # 1080p 约 10 ms/帧
+
+# 已经自己的 GL 上下文（引擎里）：GPURenderer(1920, 1080, gl=OpenGL.GL)
+```
+
 跑仓库自带示例：
 
 ```bash
-python examples/render_still.py --t 2.4 --out out/still.png
+python examples/render_still.py     --t 2.4 --out out/still.png
+python examples/render_still_gpu.py --t 2.4 --out out/still_gpu.png
 python examples/render_clip.py  --t0 0.6 --t1 5.4 --fps 30 --out out/clip.mp4
 python tests/test_smoke.py                   # 冒烟测试，无第三方测试框架依赖
 ```
@@ -97,6 +115,8 @@ python tests/test_smoke.py                   # 冒烟测试，无第三方测试
 | `parse_block_areas(raw_list)` | `blockAreaList` → `BlockArea` 列表（容错，坏块跳过） |
 | `block_state(block, t)` | 某时刻状态：`appear` / `enable` / `disable` / `None` |
 | `set_asset_dir(path)` | 换贴图目录（也可用环境变量 `NOISEFIELD_ASSETS`） |
+| `GPURenderer(w, h, gl=None)` | GPU 合成器；`render(frame, t, blocks=...)` 返回新帧 |
+| `gpu_available()` | 当前环境能否建出 GL 上下文（不抛异常） |
 
 `noise_mode`：`on` 强制叠加 / `auto` 谱面没有噪域时自动跳过 / `off` 直接返回原帧。
 
@@ -137,30 +157,34 @@ assets/block/
 * 官方 RT 是 `R16G16B16A16_SFloat`（半浮点），这里是 `float32`：数值精度更高，输出可能
   在阈值附近有 ≤1/255 的差。
 * `touchBlockRT`（手指触摸交互）只保留了数据通路，示例里不触发。
-* GPU 路径（`noisefield/field_gpu.py`）提供 GLSL 源码生成 + numpy 参考实现，**不**包含
-  GL 上下文管理；需要自己按 `gpu_inputs()` 的返回值上传 uniform。
+* GPU 路径（`GPURenderer`）与 CPU 路径**结构、亮度、颜色一致**，但颗粒/马赛克的取样点位
+  不同（CPU 用 numpy/cv2 `remap`，GPU 用 `texelFetch`），1080p 平均差约 13/255。要逐像素
+  对齐请用 CPU 路径。
+* `noisefield/glctx.py` 的离屏上下文是 **Windows/WGL** 实现；Linux/macOS 请用 EGL/glfw/
+  moderngl 建上下文后，把 `gl=OpenGL.GL` 传给 `GPURenderer`。
 * 本仓库只含噪域，不含音符/判定线/后处理等渲染器其它部分。
 
 ## 性能
 
-噪域耗时主要看**每帧被覆盖的面积**（不是谱面总块数）。实测（单线程 CPU，Ryzen 级）：
+噪域耗时主要看**每帧被覆盖的面积**（不是谱面总块数）。实测（RTX 5060 Laptop + Ryzen 级 CPU，
+1080p，同时活动块数见括号）：
 
-| 情况 | 1280×720 | 1920×1080 |
+| 情况 | CPU | **GPU** |
 |---|---|---|
-| 满屏噪域（9 个大块） | 525 ms | **1305 ms** |
-| 中小块（58 块） | 39 ms | 76 ms |
-| 极端压测（1398 个小块） | 266 ms | 534 ms |
-| **GPU（参考实现，同一算法）** | ≈24.5 ms | ≈22.7 ms |
+| 9 块（全屏大块） | 1305 ms | **10.0 ms（≈100 fps）** |
+| 58 块（中小块） | 76 ms | **14.5 ms（≈69 fps）** |
+| 115 块 | 1335 ms | 40.5 ms |
+| 1398 块（极端压测） | 534 ms | 294 ms |
 
 * 全 25 张带噪域的谱面里，同时活动块数峰值 **中位 8 / 90 分位 77 / 最大 1398**。
-* **CPU 路径到不了实时**（满屏噪域 ≈1.3 s/帧），适合离屏渲染、截图、测试；
-  实时出片请走 GPU，差距约 50 倍。
+* GPU 路径 1080p 常见规模 **70–100 fps**；CPU 路径适合对拍/截图（满屏噪域 1.3 s/帧）。
 * 只在有噪域的时间段调用（`should_render("auto", chart)`）可把空转成本压到 <1 ms。
 
-完整数据、耗时构成（`active_block` / `preview_fill` / 采样器 / 位移场）与复现命令见
+耗时构成、CPU/GPU 逐像素差异（颗粒相位不同，结构一致）与复现命令见
 [docs/PERFORMANCE.md](docs/PERFORMANCE.md)；自己测：
 
 ```bash
+python examples/bench_gpu.py --chart path/to/Chart_IN.json --res 1920x1080
 python examples/bench_cpu.py --chart path/to/Chart_IN.json --res 1920x1080
 ```
 
@@ -170,13 +194,17 @@ python examples/bench_cpu.py --chart path/to/Chart_IN.json --res 1920x1080
 noisefield/__init__.py    公开 API（Chart / apply_frame / make_renderer / set_asset_dir）
 noisefield/area.py        解析 blockAreaList、状态机/事件采样、CPU 光栅化与缓存
 noisefield/field.py       4 路 RT + BlockCompose 两 Pass + EdgeMask + ActiveBlock 合成
-noisefield/field_gpu.py   GLSL 生成 + numpy 参考实现（可选 GPU 路径）
+noisefield/field_gpu.py   GLSL 生成 + numpy 参考实现（掩码链的 GPU 版，可选）
+noisefield/field_gl.py    全屏合成片元着色器（Unlit/ActiveBlock 的 GLSL 实现）
+noisefield/gpu.py         GPU 驱动：帧缓冲 + 上传掩码 + 读回（GPURenderer）
+noisefield/glctx.py       离屏 GL 上下文（Windows/WGL，纯 ctypes）
 assets/block/             材质参数 + 4 张官方贴图（0..1 浮点）
-examples/                 单帧 / 视频 / 示例数据 / CPU 基准
+examples/                 单帧 / 视频 / GPU 单帧 / CPU & GPU 基准 / 示例数据
 docs/ALGORITHM.md         逐 Pass 算法与坐标/采样约定
 docs/PROVENANCE.md        这些常量是怎么从游戏里读出来的（方法与地址）
 docs/PERFORMANCE.md       CPU/GPU 实测数据、耗时构成、复现命令
-tests/test_smoke.py       冒烟测试
+tests/test_smoke.py       CPU 路径冒烟测试
+tests/test_gpu.py         GPU 路径冒烟测试（无 GL 自动跳过）
 ```
 
 ## 素材来源与版权

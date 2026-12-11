@@ -74,8 +74,18 @@ __all__ = [
     "sample_block",
     "set_asset_dir",
     "should_render",
+    "GPURenderer",
+    "gpu_available",
     "__version__",
 ]
+
+
+def __getattr__(name):
+    """GPU 路径惰性导入：``import noisefield`` 不需要 PyOpenGL。"""
+    if name in ("GPURenderer", "gpu_available"):
+        from . import gpu as _gpu
+        return getattr(_gpu, name)
+    raise AttributeError(name)
 
 
 class Chart:
