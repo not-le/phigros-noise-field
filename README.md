@@ -1,10 +1,14 @@
-# 噪域渲染 · Phigros `BlockArea` 独立实现
+# 红区渲染 · Phigros `blockAreaList` 独立实现
 
-把 Phigros 谱面里顶层的 **`blockAreaList`（俗称「噪域」/ 方块障碍区）** 渲染成屏幕上的
-红雾、颗粒、闪光与描边遮罩，并叠加到任意 RGB 帧上。
+> 社区通称 **「红区」**（谱面 JSON 顶层字段 `blockAreaList`）。本仓库与包名沿用我们内部的
+> 旧称「噪域 / noise field」，代码和文档里两者指同一个东西。
+
+把谱面里顶层的 **`blockAreaList`（红区）** 渲染成屏幕上的红雾、颗粒、闪光与描边遮罩，
+并叠加到任意 RGB 帧上。
 
 纯 CPU 实现（`numpy` + `Pillow`，可选 `opencv-python` 加速），**不依赖任何渲染器主干**：
-输入是一帧 `(H, W, 3) uint8`，输出还是同一帧，适合直接接进自己的播放器 / 录屏 / 预览工具。
+输入是一帧 `(H, W, 3) uint8`，输出还是同一帧，适合接进自己的播放器 / 录屏 / 预览工具。
+实时出片建议走 GPU（见 [性能](#性能)）。
 
 ![预览](docs/preview.png)
 
@@ -135,19 +139,30 @@ assets/block/
 * `touchBlockRT`（手指触摸交互）只保留了数据通路，示例里不触发。
 * GPU 路径（`noisefield/field_gpu.py`）提供 GLSL 源码生成 + numpy 参考实现，**不**包含
   GL 上下文管理；需要自己按 `gpu_inputs()` 的返回值上传 uniform。
-* 本仓库只含噪域，不含音符/判定线/后处理等渲染器其它部分。
+* 本仓库只含红区，不含音符/判定线/后处理等渲染器其它部分。
 
 ## 性能
 
-单线程 CPU（Ryzen 级 CPU，示例 3 个同时活动的块）：
+红区耗时主要看**每帧被覆盖的面积**（不是谱面总块数）。实测（单线程 CPU，Ryzen 级）：
 
-| 分辨率 | 每帧耗时 |
-|---|---|
-| 1280×720 | ≈ 190 ms |
-| 1920×1080 | ≈ 420 ms |
+| 情况 | 1280×720 | 1920×1080 |
+|---|---|---|
+| 满屏红区（9 个大块） | 525 ms | **1305 ms** |
+| 中小块（58 块） | 39 ms | 76 ms |
+| 极端压测（1398 个小块） | 266 ms | 534 ms |
+| **GPU（参考实现，同一算法）** | ≈24.5 ms | ≈22.7 ms |
 
-块 RT 都在 1/8 分辨率上算，耗时主要在最后几趟全分辨率合成；装 `opencv-python` 会更快。
-需要更高帧率时建议只对**有噪域活动的时间段**调用（`should_render("auto", chart)`）。
+* 全 25 张带红区的谱面里，同时活动块数峰值 **中位 8 / 90 分位 77 / 最大 1398**。
+* **CPU 路径到不了实时**（满屏红区 ≈1.3 s/帧），适合离屏渲染、截图、测试；
+  实时出片请走 GPU，差距约 50 倍。
+* 只在有红区的时间段调用（`should_render("auto", chart)`）可把空转成本压到 <1 ms。
+
+完整数据、耗时构成（`active_block` / `preview_fill` / 采样器 / 位移场）与复现命令见
+[docs/PERFORMANCE.md](docs/PERFORMANCE.md)；自己测：
+
+```bash
+python examples/bench_cpu.py --chart path/to/Chart_IN.json --res 1920x1080
+```
 
 ## 目录结构
 
@@ -157,9 +172,10 @@ noisefield/area.py        解析 blockAreaList、状态机/事件采样、CPU �
 noisefield/field.py       4 路 RT + BlockCompose 两 Pass + EdgeMask + ActiveBlock 合成
 noisefield/field_gpu.py   GLSL 生成 + numpy 参考实现（可选 GPU 路径）
 assets/block/             材质参数 + 4 张官方贴图（0..1 浮点）
-examples/                 单帧 / 视频 / 示例数据
+examples/                 单帧 / 视频 / 示例数据 / CPU 基准
 docs/ALGORITHM.md         逐 Pass 算法与坐标/采样约定
 docs/PROVENANCE.md        这些常量是怎么从游戏里读出来的（方法与地址）
+docs/PERFORMANCE.md       CPU/GPU 实测数据、耗时构成、复现命令
 tests/test_smoke.py       冒烟测试
 ```
 
