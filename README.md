@@ -103,6 +103,23 @@ python examples/render_clip.py  --t0 0.6 --t1 5.4 --fps 30 --out out/clip.mp4
 python tests/test_smoke.py                   # 冒烟测试，无第三方测试框架依赖
 ```
 
+## 接进自己的渲染器
+
+只要"一帧 → 一帧"，输入契约很小：
+
+```python
+frame = my_renderer.render(t)                              # (H,W,3) uint8，HUD 都已经画完
+frame = noisefield.apply_frame(frame, blockAreaList, t)     # 噪域叠上去（CPU）
+# 或 frame = gpu.render(frame, t, blocks=blockAreaList)      # GPU
+```
+
+* 只要 `blockAreaList` 那一小段数据（字段清单见 [docs/INTEGRATION.md](docs/INTEGRATION.md)），
+  不需要音符/BPM/曲绘/音频；
+* 管线位置：**整帧后处理之后、超采样降采样之前**（官方在 `AfterEverything` 合成，会盖住 HUD）；
+* 实测：同一分辨率下，把本包叠到「主干去噪域」的帧上，和「主干带噪域」的帧**逐字节相同**
+  （mean 0 / max 0）；分辨率或层序不同才会出现几个色阶的差；
+* 曲绘**不会被扭曲**（只被覆盖 + 取色，实测 subtract 洞内与原帧逐字节相同）。
+
 ## API
 
 | 名字 | 说明 |
@@ -202,6 +219,7 @@ assets/block/             材质参数 + 4 张官方贴图（0..1 浮点）
 examples/                 单帧 / 视频 / GPU 单帧 / CPU & GPU 基准 / 示例数据
 docs/ALGORITHM.md         逐 Pass 算法与坐标/采样约定
 docs/PROVENANCE.md        这些常量是怎么从游戏里读出来的（方法与地址）
+docs/INTEGRATION.md       接进自己渲染器的契约、管线位置、一致性验证
 docs/PERFORMANCE.md       CPU/GPU 实测数据、耗时构成、复现命令
 tests/test_smoke.py       CPU 路径冒烟测试
 tests/test_gpu.py         GPU 路径冒烟测试（无 GL 自动跳过）
