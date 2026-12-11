@@ -1,4 +1,4 @@
-"""噪域（``BlockArea``，社区通称「红区」）的解析与 CPU 渲染。
+"""噪域（``BlockArea``，社区通称「红区」）的解析与 CPU 渲染。
 
 “噪域”在官方谱面里是顶层的 ``blockAreaList``（只有 25 张谱面使用），运行时
 由 ``GameInformation.BlockArea`` + ``BlockRender``（TypeDefIndex 3873）渲染成
@@ -111,7 +111,7 @@ NOISE_EVO_SPEED = 0.03
 
 #: 描边像素宽（1080p 基准，按画面高度缩放；官方 _BackgroundPixelScale=6.0）
 EDGE_WIDTH_PX = 3.0
-#: 噪域叠在音符上方还是下方。游戏里红区是判定线/音符的下层背景，
+#: 噪域叠在音符上方还是下方。游戏里噪域是判定线/音符的下层背景，
 #: 先按“在音符下方”实现；改 True 即可翻到音符上方（renderer 会读它）。
 #: 噪域与音符的前后序。实测（ACCEPTANCE §11.31，10 帧绝对误差和）：
 #:   音符在噪域上方 = 183.9；噪域在音符上方 = 199.8

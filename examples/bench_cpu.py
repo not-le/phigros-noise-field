@@ -4,7 +4,7 @@
     python examples/bench_cpu.py --chart path/to/Chart_IN.json
     python examples/bench_cpu.py --chart path/to/Chart_AT.json --res 1920x1080 --frames 5
 
-会自动扫一遍谱面，挑"同时活动块数最多"的时刻来测（红区耗时与块数/覆盖面积强相关，
+会自动扫一遍谱面，挑"同时活动块数最多"的时刻来测（噪域耗时与块数/覆盖面积强相关，
 随机取时间点会测到 0 块的空转）。GPU 数据见 docs/PERFORMANCE.md。
 """
 from __future__ import annotations
@@ -53,7 +53,7 @@ def main() -> int:
     blocks = load_blocks(a.chart)
     areas = NF.parse_block_areas(blocks)
     if not areas:
-        print("这张谱面没有 blockAreaList（红区）")
+        print("这张谱面没有 blockAreaList（噪域）")
         return 1
     t, peak = densest_time(areas)
     print("谱面块总数 %d，最密集时刻 t=%.1f s（活动 %d 块），分辨率 %dx%d"
