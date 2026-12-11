@@ -72,56 +72,46 @@ rotateEvents[].{time, rotation, anchor{x,y}, easeType}
 | 整块位置偏移 | `t` 没加谱面 offset，或者帧时间是"歌曲时间"，本包要"谱面时间" |
 | 噪域盖住了不该盖的东西（或没盖住 HUD） | 管线位置不同（应放在 HUD 之后） |
 
-## 4. 曲绘会被噪域扭曲吗 —— 不会（几何不动，颜色会被取样）
+## 4. 曲绘会被噪域扭曲吗 —— **红区内会，红区外不会**
 
-噪域对底帧只做两件事，都不搬移像素：
+先纠正一个容易说错的点：噪域**确实会扭曲画面**，但只在红区（掩码）以内。
 
-1. **覆盖**：`out = dst*(1-alpha) + src*alpha`。`dst`（你的画面）只以 `1-alpha` 参与，
-   **从不被重采样写回**；`compose` 掩码为 0 的像素 `alpha = 0`，逐字节不变。
-2. **取色**：底帧会先按 6 px 马赛克取一份 1/8 副本（`_SceneColor` / `sceneColorRT`），
-   这份副本进入两处——
-   * `s2 = clamp(2*scene - 1)` 作为**填充色的对比拉伸项**：
-     `col = fill + (s2 - fill) * _FillStrength`，所以红区里的"像素画"其实是底图的颜色；
-   * spark（白点/星屑）层的 HSV 色相/饱和。
+| 位置 | 画面会怎样 |
+|---|---|
+| 红区**外**（`alpha = 0`） | 逐字节不变 |
+| 红区**内** | 画面被**位移 + 6 px 马赛克化**后作为红区的底子显示出来（见下） |
+| subtract 挖的洞 | `alpha = 0` → 逐字节不变（实测 p50 = p95 = 0） |
 
-   注意这份副本的采样坐标**是被位移场推过的**（`show_uv + par`），所以透过红区看到的
-   颜色图案会跟着流场"流动"——**看起来像扭曲，实质是取色**，底图像素的位置没有被改。
+机制：官方 shader 把整帧取一份 1/8 副本（`_SceneColor` / `sceneColorRT`），**按位移场
+偏移后的坐标**采样它：
 
-实测证据：普通块铺满屏 + `isSubtract` 在中间挖洞，洞里透出的原帧与原图**逐字节相同**
-（diff 的 p50 = p95 = 0，差异只出现在洞边缘的撕边/描边）。
+```
+scene = tex(_SceneColor, snap6px(uv) + par)      # par = 位移场 × _DisplaceStrength
+```
 
-> 想区分"取色用的帧"和"被叠加的帧"（例如官方在某一阶段取的 `_SceneColor` 早于 HUD），
-> 用 `field.apply_block_field_scene(frame, t, groups, scene_frame=...)`：`frame` 是被叠加的
-> 目标，`scene_frame` 只用来取色。
+实测位移幅度（1920×1080、`_DisplaceStrength = 0.15`）：
 
-游戏里看到的"画面整体扭动/撕裂"来自关卡后处理链（Glitch / GlitchDog / RGBShift 等），
-不是噪域；噪域自己的扭曲只发生在**掩码和颗粒**上（红区形状被流场推动、边缘被撕开）。
+```
+|par_u|·W  最大 ≈ 131–137 px，中位 ≈ 25 px
+|par_v|·H  最大 ≈  71–93 px，中位 ≈ 25 px
+```
 
-### 掩码里没有音符/图层信息，也不需要
+采样是 6 px 马赛克 + Point，所以红区里看到的是**被打碎成 6 px 方块、整体平移过的画面**。
+这份 `scene` 作为颜色项混进红区的源颜色（`s2`），再以 `rgb*1 + dst*(1-alpha)` 合成——
+所以红区内的画面"看起来被搬走/扭曲"了，红区外一点不动。
 
-掩码（compose / effect / 最终 alpha）是**纯几何**的：只由 `blockAreaList`、时间 `t`、
-分辨率、材质参数算出来，**连画面都不读**。可以直接验证——`field._rasterize` →
-`block_compose_pass0` → `edge_mask` 这一串没有 frame 参数，算出来的 alpha 覆盖 24.9%
-（单个占屏 25% 的块）。
+**"只扭曲一部分"靠的是掩码，不是内容识别**：位移只在 `alpha > 0` 的像素上可见，
+而掩码只由 `blockAreaList` + 时间决定（与画面内容无关）。
 
-它**不区分**曲绘 / 音符 / UI：
-
-* 区域**内**的像素一律处理（按 `alpha` 叠加 + 取色），不管下面画的是什么；
-* 区域**外**的像素一律不动（`alpha = 0`，逐字节等于原帧）。
-
-实测：同一个块、三种完全不同的画面 → 被改动区域（全黑 vs 棋盘）**IoU = 1.0000**；
-套在"全白"上只有 7.9% 的像素"看起来变了"，因为白底和混合结果恰好接近——掩码是一样的，
-只是颜色巧合让差值看不出来。
-
-所以"曲绘不该被处理"这个前提在游戏语义里不成立：红区盖到哪，曲绘就被盖到哪；
-曲绘唯一没被施加的是**几何变形**（位移只改层的采样坐标，不改画面）。
+> 想区分"取色用的帧"和"被叠加的帧"：`field.apply_block_field_scene(frame, t, groups,
+> scene_frame=...)`。
 
 ### 为什么不需要音符/图层数据
 
-官方这一步就是**屏幕空间的一次 Blit**：`cmd.Blit(CameraTarget → sceneColorRT)` 取一份副本，
-再用 `ActiveBlock` 材质 `Blit(null → CameraTarget)` 盖回去，`Blend SrcAlpha OneMinusSrcAlpha`。
-它的输入只有"当前帧的颜色"和 `blockAreaList`，不知道下面画了什么——所以也不需要音符数据。
-"噪域在音符/ HUD 上面还是下面"是**管线位置**问题（在哪一步做这次 Blit），不是数据问题。
+官方这一步是屏幕空间的一次 Blit：`cmd.Blit(CameraTarget → sceneColorRT)` 取副本，
+再用 `ActiveBlock` 材质 `Blit(null → CameraTarget)` 盖回去。它只需要"当前帧"和
+`blockAreaList`，不需要知道下面画的是曲绘还是音符。"噪域在音符/ HUD 上面还是下面"
+是**管线位置**问题（在哪一步做这次 Blit），不是数据问题。
 
 ## 5. 性能与路径选择
 
