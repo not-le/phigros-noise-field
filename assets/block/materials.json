@@ -1,0 +1,2382 @@
+{
+ "source": {
+  "inputs": "assets/bin/Data/sharedassets12.assets (split0..split23, concatenated in split order) of the Phigros 4.1.0.1 Android arm64 package",
+  "unity_version": "2022.3.62f2",
+  "extractor": "UnityPy 1.25.4",
+  "object_counts": {
+   "Texture2D": 17,
+   "Material": 11,
+   "Shader": 9
+  },
+  "_note": "floats / colors / texenvs are the serialized Material.m_SavedProperties values; no value was tuned by hand"
+ },
+ "texture_name_convention": {
+  "png": "<m_Name>.png  (verbatim m_Name; none of the 4 block textures needs sanitizing)",
+  "npy": "<m_Name>_raw.npy  float32 0..1, only for single-channel / float sources",
+  "path_id_suffix": "non-block textures are not exported but their pathIDs are listed for PPtr traceability"
+ },
+ "pptr": {
+  "_NoiseMap": {
+   "material": "ActiveBlock",
+   "file_id": 0,
+   "path_id": 14,
+   "texture": "FD_Noise_00000",
+   "png": "FD_Noise_00000.png",
+   "resolved": true,
+   "note": "resolved inside sharedassets12 (fileID=0 -> same serialized file)"
+  },
+  "_SparkMap": {
+   "material": "ActiveBlock",
+   "file_id": 0,
+   "path_id": 16,
+   "texture": "PointNoise",
+   "png": "PointNoise.png",
+   "resolved": true,
+   "note": "resolved inside sharedassets12 (fileID=0 -> same serialized file)"
+  },
+  "_DisplaceMap": {
+   "material": "ActiveBlock",
+   "file_id": 0,
+   "path_id": 29,
+   "texture": "BlockNoise1",
+   "png": "BlockNoise1.png",
+   "resolved": true,
+   "note": "resolved inside sharedassets12 (fileID=0 -> same serialized file)"
+  },
+  "_TouchDisplaceMap": {
+   "material": "ActiveBlock",
+   "file_id": 0,
+   "path_id": 29,
+   "texture": "BlockNoise1",
+   "png": "BlockNoise1.png",
+   "resolved": true,
+   "note": "resolved inside sharedassets12 (fileID=0 -> same serialized file)"
+  }
+ },
+ "pptr_cross_check": {
+  "_DisplaceMap": {
+   "BlockCompose": {
+    "path_id": 29,
+    "texture": "BlockNoise1"
+   },
+   "DisabledBlock": {
+    "path_id": 29,
+    "texture": "BlockNoise1"
+   },
+   "TouchEffect": {
+    "path_id": 29,
+    "texture": "BlockNoise1"
+   }
+  },
+  "_SparkMap": {
+   "DisabledBlock": {
+    "path_id": 16,
+    "texture": "PointNoise"
+   }
+  },
+  "_NoiseMap": {
+   "TouchEffect": {
+    "path_id": 14,
+    "texture": "FD_Noise_00000"
+   }
+  }
+ },
+ "materials": {
+  "chapter8Locked": {
+   "path_id": 2,
+   "name": "chapter8Locked",
+   "shader": "Shadero Customs/C8LShader",
+   "shader_pptr": {
+    "file_id": 0,
+    "path_id": 30
+   },
+   "shader_pptr_resolved": true,
+   "shader_pptr_error": null,
+   "shader_property_names": [
+    "_MainTex",
+    "_Hologram_Value_1",
+    "_Hologram_Speed_1",
+    "_SpriteFade",
+    "_StencilComp",
+    "_Stencil",
+    "_StencilOp",
+    "_StencilWriteMask",
+    "_StencilReadMask",
+    "_ColorMask"
+   ],
+   "floats": {
+    "_Add_Fade_1": 1.0,
+    "_BumpScale": 1.0,
+    "_ColorMask": 1.0,
+    "_Cutoff": 0.5,
+    "_DetailNormalMapScale": 1.0,
+    "_DstBlend": 0.0,
+    "_GlossMapScale": 1.0,
+    "_Glossiness": 0.5,
+    "_GlossyReflections": 1.0,
+    "_Hologram_Speed_1": 0.5899999737739563,
+    "_Hologram_Value_1": 0.9300000071525574,
+    "_InnerGlowHQ_Intensity_1": 1.0,
+    "_InnerGlowHQ_Size_1": 1.0,
+    "_Metallic": 0.0,
+    "_Mode": 0.0,
+    "_Mul_Fade_1": 1.0,
+    "_OcclusionStrength": 1.0,
+    "_Parallax": 0.019999999552965164,
+    "_SmoothnessTextureChannel": 0.0,
+    "_SpecularHighlights": 1.0,
+    "_SpriteFade": 0.05999999865889549,
+    "_SrcBlend": 1.0,
+    "_Stencil": 0.0,
+    "_StencilComp": 8.0,
+    "_StencilOp": 0.0,
+    "_StencilReadMask": 1.0,
+    "_StencilWriteMask": 1.0,
+    "_UVSec": 0.0,
+    "_ZWrite": 1.0,
+    "__CompressionFX_Value_1": 1.0
+   },
+   "colors": {
+    "_Color": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_EmissionColor": {
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    },
+    "_InnerGlowHQ_Color_1": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 0.0,
+     "a": 1.0
+    }
+   },
+   "ints": {},
+   "textures": {
+    "_MainTex": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "pptr": {
+    "_MainTex": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "valid_keywords": [],
+   "invalid_keywords": [],
+   "custom_render_queue": -1,
+   "lightmap_flags": 4,
+   "enable_instancing": false,
+   "double_sided_gi": false
+  },
+  "Chapter8SelectMusic-Translucent": {
+   "path_id": 3,
+   "name": "Chapter8SelectMusic-Translucent",
+   "shader": null,
+   "shader_pptr": {
+    "file_id": 4,
+    "path_id": 18
+   },
+   "shader_pptr_resolved": false,
+   "shader_pptr_error": "m_FileID=4 (external reference outside this serialized file; cannot be resolved from sharedassets12 alone)",
+   "shader_property_names": [],
+   "floats": {
+    "_Brightness": 0.0,
+    "_BumpScale": 1.0,
+    "_ColorMask": 15.0,
+    "_Constrast": 0.10000000149011612,
+    "_Cutoff": 0.5,
+    "_DetailNormalMapScale": 1.0,
+    "_DstBlend": 0.0,
+    "_Flatten": 0.14499999582767487,
+    "_GlossMapScale": 1.0,
+    "_Glossiness": 0.5,
+    "_GlossyReflections": 1.0,
+    "_Lightness": 1.0,
+    "_Metallic": 0.0,
+    "_Mode": 0.0,
+    "_OcclusionStrength": 1.0,
+    "_Parallax": 0.019999999552965164,
+    "_SmoothnessTextureChannel": 0.0,
+    "_SpecularHighlights": 1.0,
+    "_SrcBlend": 1.0,
+    "_Stencil": 0.0,
+    "_StencilComp": 8.0,
+    "_StencilOp": 0.0,
+    "_StencilReadMask": 255.0,
+    "_StencilWriteMask": 255.0,
+    "_UVSec": 0.0,
+    "_UseUIAlphaClip": 0.0,
+    "_Vibrancy": 1.0,
+    "_ZWrite": 1.0
+   },
+   "colors": {
+    "_Color": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_EmissionColor": {
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    }
+   },
+   "ints": {},
+   "textures": {
+    "_BlurTex": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_MainTex": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "pptr": {
+    "_BlurTex": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_MainTex": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "valid_keywords": [],
+   "invalid_keywords": [
+    "_EMISSION"
+   ],
+   "custom_render_queue": -1,
+   "lightmap_flags": 1,
+   "enable_instancing": false,
+   "double_sided_gi": false
+  },
+  "Default-Translucent": {
+   "path_id": 4,
+   "name": "Default-Translucent",
+   "shader": null,
+   "shader_pptr": {
+    "file_id": 4,
+    "path_id": 18
+   },
+   "shader_pptr_resolved": false,
+   "shader_pptr_error": "m_FileID=4 (external reference outside this serialized file; cannot be resolved from sharedassets12 alone)",
+   "shader_property_names": [],
+   "floats": {
+    "_Brightness": 0.019999999552965164,
+    "_BumpScale": 1.0,
+    "_ColorMask": 15.0,
+    "_Constrast": 0.10000000149011612,
+    "_Cutoff": 0.5,
+    "_DetailNormalMapScale": 1.0,
+    "_DstBlend": 0.0,
+    "_Flatten": 0.14499999582767487,
+    "_GlossMapScale": 1.0,
+    "_Glossiness": 0.5,
+    "_GlossyReflections": 1.0,
+    "_Lightness": 1.0,
+    "_Metallic": 0.0,
+    "_Mode": 0.0,
+    "_OcclusionStrength": 1.0,
+    "_Parallax": 0.019999999552965164,
+    "_SmoothnessTextureChannel": 0.0,
+    "_SpecularHighlights": 1.0,
+    "_SrcBlend": 1.0,
+    "_Stencil": 0.0,
+    "_StencilComp": 8.0,
+    "_StencilOp": 0.0,
+    "_StencilReadMask": 255.0,
+    "_StencilWriteMask": 255.0,
+    "_UVSec": 0.0,
+    "_UseUIAlphaClip": 0.0,
+    "_Vibrancy": 1.100000023841858,
+    "_ZWrite": 1.0
+   },
+   "colors": {
+    "_Color": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_EmissionColor": {
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    }
+   },
+   "ints": {},
+   "textures": {
+    "_BlurTex": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_MainTex": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "pptr": {
+    "_BlurTex": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_MainTex": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "valid_keywords": [],
+   "invalid_keywords": [
+    "_EMISSION"
+   ],
+   "custom_render_queue": -1,
+   "lightmap_flags": 1,
+   "enable_instancing": false,
+   "double_sided_gi": false
+  },
+  "ActiveBlock": {
+   "path_id": 5,
+   "name": "ActiveBlock",
+   "shader": "Unlit/ActiveBlock",
+   "shader_pptr": {
+    "file_id": 0,
+    "path_id": 36
+   },
+   "shader_pptr_resolved": true,
+   "shader_pptr_error": null,
+   "shader_property_names": [
+    "_MainTex",
+    "_ComposeRT",
+    "_EffectRT",
+    "_EdgeColor",
+    "_EdgeOpacity",
+    "_FillColor",
+    "_FillStrength",
+    "_FillOpacity",
+    "_BackgroundPixelScale",
+    "_DisplaceBlendIntensity",
+    "_DisplaceMap",
+    "_DisplaceSpeed",
+    "_DisplaceStrength",
+    "_DisplaceDirection",
+    "_SparkMap",
+    "_SparkTint",
+    "_SparkMapOpacity",
+    "_SparkHueShiftAmount",
+    "_SparkDisplaceIntensity",
+    "_TouchPosRadius",
+    "_TouchPosSDFSmoothness",
+    "_TouchPosBrightness",
+    "_TouchPosLowThreshold",
+    "_TouchPosShineSpeed",
+    "_TouchPosSDFFalloff",
+    "_TestTP1",
+    "_TestTP2",
+    "_ReadyComposeRT",
+    "_DisabledNormalBlockRT",
+    "_DisabledSubtractBlockRT",
+    "_ShineSpeed",
+    "_ShineBrightness",
+    "_ShineColor",
+    "_TouchHoverRT",
+    "_TouchDisplaceMap",
+    "_TouchDisplaceSpeed",
+    "_TouchDisplaceStrength",
+    "_TouchDisplaceDirection",
+    "_NoiseMap",
+    "_NoiseTint",
+    "_NoiseRadius",
+    "_NoiseSmoothness",
+    "_NoiseEvoSpeed",
+    "_NoiseDirChangeSpeed",
+    "_NoiseDisplaceStrength",
+    "_SDFCellSize",
+    "_SDFSmoothness",
+    "_SDFFalloff",
+    "_SDFMoveSpeed",
+    "_TouchGlowColor",
+    "_TouchBackgroundPixelScale"
+   ],
+   "floats": {
+    "PixelSnap": 0.0,
+    "_BUILTIN_QueueControl": 0.0,
+    "_BUILTIN_QueueOffset": 0.0,
+    "_BackgroundPixelScale": 6.0,
+    "_BumpScale": 1.0,
+    "_Cutoff": 0.5,
+    "_DetailNormalMapScale": 1.0,
+    "_DisplaceBlendIntensity": 0.41100001335144043,
+    "_DisplaceSpeed": 1.5,
+    "_DisplaceStrength": 0.15000000596046448,
+    "_DstBlend": 0.0,
+    "_EdgeOpacity": 0.800000011920929,
+    "_EnableExternalAlpha": 0.0,
+    "_FillOpacity": 0.6669999957084656,
+    "_FillStrength": 0.6669999957084656,
+    "_GlossMapScale": 1.0,
+    "_Glossiness": 0.5,
+    "_GlossyReflections": 1.0,
+    "_MapDisplayIntensity": 0.6439999938011169,
+    "_Metallic": 0.0,
+    "_Mode": 0.0,
+    "_NoiseDirChangeSpeed": 60.0,
+    "_NoiseDisplaceStrength": 1.0,
+    "_NoiseEvoSpeed": 0.029999999329447746,
+    "_NoiseRadius": 0.47999998927116394,
+    "_NoiseSmoothness": 1.0,
+    "_OcclusionStrength": 1.0,
+    "_Parallax": 0.019999999552965164,
+    "_SDFCellSize": 0.10999999940395355,
+    "_SDFFalloff": 0.3400000035762787,
+    "_SDFMoveSpeed": 9.300000190734863,
+    "_SDFSmoothness": 0.6299999952316284,
+    "_ShadowIntensity": 1.0,
+    "_ShineBrightness": 0.11999999731779099,
+    "_ShineSpeed": 37.900001525878906,
+    "_SmoothnessTextureChannel": 0.0,
+    "_SparkDisplaceBlendIntensity": 0.5,
+    "_SparkDisplaceIntensity": 2.390000104904175,
+    "_SparkHueShiftAmount": 0.20000000298023224,
+    "_SparkMapOpacity": 5.690000057220459,
+    "_SpecularHighlights": 1.0,
+    "_SrcBlend": 1.0,
+    "_TouchBackgroundPixelScale": 8.0,
+    "_TouchDisplaceSpeed": 2.9000000953674316,
+    "_TouchDisplaceStrength": 0.07999999821186066,
+    "_TouchPosBrightness": 2.0,
+    "_TouchPosDarkness": 0.6499999761581421,
+    "_TouchPosLowThreshold": 0.6299999952316284,
+    "_TouchPosRadius": 0.5,
+    "_TouchPosSDFFalloff": 0.4099999964237213,
+    "_TouchPosSDFSmoothness": 0.4699999988079071,
+    "_TouchPosShineSpeed": 43.0,
+    "_UVSec": 0.0,
+    "_ZWrite": 1.0
+   },
+   "colors": {
+    "_Color": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_DisplaceDirection": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 0.0,
+     "a": 0.0
+    },
+    "_EdgeColor": {
+     "r": 1.0,
+     "g": 0.3301885724067688,
+     "b": 0.3301885724067688,
+     "a": 1.0
+    },
+    "_EmissionColor": {
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    },
+    "_FillColor": {
+     "r": 0.713207483291626,
+     "g": 0.23549295961856842,
+     "b": 0.23549295961856842,
+     "a": 1.0
+    },
+    "_Flip": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_NoiseTint": {
+     "r": 1.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    },
+    "_RendererColor": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_ShadowColor": {
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    },
+    "_ShineColor": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_SparkTint": {
+     "r": 1.0,
+     "g": 0.28490567207336426,
+     "b": 0.28490567207336426,
+     "a": 1.0
+    },
+    "_TestTP1": {
+     "r": 1.5099999904632568,
+     "g": 0.49000000953674316,
+     "b": 0.0,
+     "a": 0.0
+    },
+    "_TestTP2": {
+     "r": -0.25,
+     "g": 0.5899999737739563,
+     "b": 0.0,
+     "a": 0.0
+    },
+    "_TouchDisplaceDirection": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 0.0,
+     "a": 0.0
+    },
+    "_TouchGlowColor": {
+     "r": 1.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    }
+   },
+   "ints": {},
+   "textures": {
+    "_ComposeRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisabledNormalBlockRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisabledSubtractBlockRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisplaceMap": {
+     "scale": [
+      0.800000011920929,
+      0.30000001192092896
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 29,
+     "resolved": {
+      "path_id": 29,
+      "name": "BlockNoise1",
+      "width": 256,
+      "height": 256,
+      "format": "R8",
+      "png": "BlockNoise1.png",
+      "npy": "BlockNoise1_raw.npy",
+      "extracted": true
+     },
+     "resolve_error": null
+    },
+    "_EffectRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_MainTex": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_NoiseMap": {
+     "scale": [
+      1.5,
+      1.4600000381469727
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 14,
+     "resolved": {
+      "path_id": 14,
+      "name": "FD_Noise_00000",
+      "width": 256,
+      "height": 256,
+      "format": "RGB565",
+      "png": "FD_Noise_00000.png",
+      "npy": "FD_Noise_00000_raw.npy",
+      "extracted": true
+     },
+     "resolve_error": null
+    },
+    "_ReadyComposeRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_SparkMap": {
+     "scale": [
+      3.0,
+      1.2000000476837158
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 16,
+     "resolved": {
+      "path_id": 16,
+      "name": "PointNoise",
+      "width": 128,
+      "height": 128,
+      "format": "R8",
+      "png": "PointNoise.png",
+      "npy": "PointNoise_raw.npy",
+      "extracted": true
+     },
+     "resolve_error": null
+    },
+    "_TouchDisplaceMap": {
+     "scale": [
+      0.550000011920929,
+      0.30000001192092896
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 29,
+     "resolved": {
+      "path_id": 29,
+      "name": "BlockNoise1",
+      "width": 256,
+      "height": 256,
+      "format": "R8",
+      "png": "BlockNoise1.png",
+      "npy": "BlockNoise1_raw.npy",
+      "extracted": true
+     },
+     "resolve_error": null
+    },
+    "_TouchHoverRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "pptr": {
+    "_ComposeRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisabledNormalBlockRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisabledSubtractBlockRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisplaceMap": {
+     "file_id": 0,
+     "path_id": 29,
+     "resolved_type": "Texture2D",
+     "resolved_texture": "BlockNoise1",
+     "resolved_png": "BlockNoise1.png",
+     "resolve_error": null
+    },
+    "_EffectRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_MainTex": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_NoiseMap": {
+     "file_id": 0,
+     "path_id": 14,
+     "resolved_type": "Texture2D",
+     "resolved_texture": "FD_Noise_00000",
+     "resolved_png": "FD_Noise_00000.png",
+     "resolve_error": null
+    },
+    "_ReadyComposeRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_SparkMap": {
+     "file_id": 0,
+     "path_id": 16,
+     "resolved_type": "Texture2D",
+     "resolved_texture": "PointNoise",
+     "resolved_png": "PointNoise.png",
+     "resolve_error": null
+    },
+    "_TouchDisplaceMap": {
+     "file_id": 0,
+     "path_id": 29,
+     "resolved_type": "Texture2D",
+     "resolved_texture": "BlockNoise1",
+     "resolved_png": "BlockNoise1.png",
+     "resolve_error": null
+    },
+    "_TouchHoverRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "valid_keywords": [],
+   "invalid_keywords": [],
+   "custom_render_queue": -1,
+   "lightmap_flags": 4,
+   "enable_instancing": false,
+   "double_sided_gi": false
+  },
+  "BlockCompose": {
+   "path_id": 6,
+   "name": "BlockCompose",
+   "shader": "Unlit/BlockCompose",
+   "shader_pptr": {
+    "file_id": 0,
+    "path_id": 38
+   },
+   "shader_pptr_resolved": true,
+   "shader_pptr_error": null,
+   "shader_property_names": [
+    "_NormalBlockRT",
+    "_SubtractBlockRT",
+    "_DisabledNormalBlockRT",
+    "_DisabledSubtractBlockRT",
+    "_DisplaceMap",
+    "_DisplaceSpeed",
+    "_DisplaceStrength",
+    "_DisplaceDirection"
+   ],
+   "floats": {
+    "PixelSnap": 0.0,
+    "_BUILTIN_QueueControl": 0.0,
+    "_BUILTIN_QueueOffset": 0.0,
+    "_BumpScale": 1.0,
+    "_Cutoff": 0.5,
+    "_DetailNormalMapScale": 1.0,
+    "_DisplaceSpeed": 2.5899999141693115,
+    "_DisplaceStrength": 0.10000000149011612,
+    "_DstBlend": 0.0,
+    "_EnableExternalAlpha": 0.0,
+    "_GlossMapScale": 1.0,
+    "_Glossiness": 0.5,
+    "_GlossyReflections": 1.0,
+    "_Metallic": 0.0,
+    "_Mode": 0.0,
+    "_OcclusionStrength": 1.0,
+    "_Parallax": 0.019999999552965164,
+    "_SmoothnessTextureChannel": 0.0,
+    "_SpecularHighlights": 1.0,
+    "_SrcBlend": 1.0,
+    "_UVSec": 0.0,
+    "_ZWrite": 1.0
+   },
+   "colors": {
+    "_Color": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_DisplaceDirection": {
+     "r": 0.5,
+     "g": 0.5,
+     "b": 0.0,
+     "a": 0.0
+    },
+    "_EmissionColor": {
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    },
+    "_Flip": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_RendererColor": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    }
+   },
+   "ints": {},
+   "textures": {
+    "_DisabledNormalBlockRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisabledSubtractBlockRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisplaceMap": {
+     "scale": [
+      2.130000114440918,
+      1.0199999809265137
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 29,
+     "resolved": {
+      "path_id": 29,
+      "name": "BlockNoise1",
+      "width": 256,
+      "height": 256,
+      "format": "R8",
+      "png": "BlockNoise1.png",
+      "npy": "BlockNoise1_raw.npy",
+      "extracted": true
+     },
+     "resolve_error": null
+    },
+    "_NormalBlockRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_SubtractBlockRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "pptr": {
+    "_DisabledNormalBlockRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisabledSubtractBlockRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisplaceMap": {
+     "file_id": 0,
+     "path_id": 29,
+     "resolved_type": "Texture2D",
+     "resolved_texture": "BlockNoise1",
+     "resolved_png": "BlockNoise1.png",
+     "resolve_error": null
+    },
+    "_NormalBlockRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_SubtractBlockRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "valid_keywords": [],
+   "invalid_keywords": [],
+   "custom_render_queue": -1,
+   "lightmap_flags": 4,
+   "enable_instancing": false,
+   "double_sided_gi": false
+  },
+  "BlockSprite": {
+   "path_id": 7,
+   "name": "BlockSprite",
+   "shader": "Unlit/BlockSprite",
+   "shader_pptr": {
+    "file_id": 0,
+    "path_id": 35
+   },
+   "shader_pptr_resolved": true,
+   "shader_pptr_error": null,
+   "shader_property_names": [
+    "_MainTex",
+    "_Color",
+    "PixelSnap",
+    "_RendererColor",
+    "_Flip",
+    "_AlphaTex",
+    "_EnableExternalAlpha"
+   ],
+   "floats": {
+    "PixelSnap": 0.0,
+    "_BumpScale": 1.0,
+    "_Cutoff": 0.5,
+    "_DetailNormalMapScale": 1.0,
+    "_DstBlend": 0.0,
+    "_EnableExternalAlpha": 0.0,
+    "_GlossMapScale": 1.0,
+    "_Glossiness": 0.5,
+    "_GlossyReflections": 1.0,
+    "_Metallic": 0.0,
+    "_Mode": 0.0,
+    "_OcclusionStrength": 1.0,
+    "_Parallax": 0.019999999552965164,
+    "_SmoothnessTextureChannel": 0.0,
+    "_SpecularHighlights": 1.0,
+    "_SrcBlend": 1.0,
+    "_UVSec": 0.0,
+    "_ZWrite": 1.0
+   },
+   "colors": {
+    "_Color": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_EmissionColor": {
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    },
+    "_Flip": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_RendererColor": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    }
+   },
+   "ints": {},
+   "textures": {
+    "_AlphaTex": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_MainTex": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "pptr": {
+    "_AlphaTex": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_MainTex": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "valid_keywords": [],
+   "invalid_keywords": [],
+   "custom_render_queue": -1,
+   "lightmap_flags": 4,
+   "enable_instancing": false,
+   "double_sided_gi": false
+  },
+  "DisabledBlock": {
+   "path_id": 8,
+   "name": "DisabledBlock",
+   "shader": "Unlit/DisabledBlock",
+   "shader_pptr": {
+    "file_id": 0,
+    "path_id": 37
+   },
+   "shader_pptr_resolved": true,
+   "shader_pptr_error": null,
+   "shader_property_names": [
+    "_ComposeRT",
+    "_FillColor",
+    "_FillOpacity",
+    "_SparkMap",
+    "_SparkTint",
+    "_SparkMapOpacity",
+    "_SparkDisplaceIntensity",
+    "_DisplaceMap",
+    "_DisplaceSpeed",
+    "_DisplaceStrength",
+    "_DisplaceDirection"
+   ],
+   "floats": {
+    "PixelSnap": 0.0,
+    "_BUILTIN_QueueControl": 0.0,
+    "_BUILTIN_QueueOffset": 0.0,
+    "_BackgroundPixelScale": 6.0,
+    "_BumpScale": 1.0,
+    "_Cutoff": 0.5,
+    "_DetailNormalMapScale": 1.0,
+    "_DisplaceBlendIntensity": 0.33399999141693115,
+    "_DisplaceSpeed": 0.30000001192092896,
+    "_DisplaceStrength": 0.15000000596046448,
+    "_DstBlend": 0.0,
+    "_EdgeOpacity": 1.0,
+    "_EnableExternalAlpha": 0.0,
+    "_FillOpacity": 0.4000000059604645,
+    "_GlossMapScale": 1.0,
+    "_Glossiness": 0.5,
+    "_GlossyReflections": 1.0,
+    "_MapDisplayIntensity": 0.6439999938011169,
+    "_Metallic": 0.0,
+    "_Mode": 0.0,
+    "_OcclusionStrength": 1.0,
+    "_Parallax": 0.019999999552965164,
+    "_RenderPart": 0.0,
+    "_ShadowIntensity": 1.0,
+    "_SmoothnessTextureChannel": 0.0,
+    "_SparkDisplaceBlendIntensity": 0.5,
+    "_SparkDisplaceIntensity": 2.2899999618530273,
+    "_SparkHueShiftAmount": 0.7300000190734863,
+    "_SparkMapOpacity": 3.5,
+    "_SpecularHighlights": 1.0,
+    "_SrcBlend": 1.0,
+    "_UVSec": 0.0,
+    "_ZWrite": 1.0
+   },
+   "colors": {
+    "_Color": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_DisplaceDirection": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 0.0,
+     "a": 0.0
+    },
+    "_EdgeColor": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_EmissionColor": {
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    },
+    "_FillColor": {
+     "r": 0.4970000088214874,
+     "g": 0.13766898214817047,
+     "b": 0.13766898214817047,
+     "a": 1.0
+    },
+    "_Flip": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_RendererColor": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_ShadowColor": {
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    },
+    "_SparkTint": {
+     "r": 0.31132078170776367,
+     "g": 0.07783019542694092,
+     "b": 0.07783019542694092,
+     "a": 1.0
+    }
+   },
+   "ints": {},
+   "textures": {
+    "_ComposeRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisplaceMap": {
+     "scale": [
+      0.5,
+      0.20000000298023224
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 29,
+     "resolved": {
+      "path_id": 29,
+      "name": "BlockNoise1",
+      "width": 256,
+      "height": 256,
+      "format": "R8",
+      "png": "BlockNoise1.png",
+      "npy": "BlockNoise1_raw.npy",
+      "extracted": true
+     },
+     "resolve_error": null
+    },
+    "_SparkMap": {
+     "scale": [
+      3.0,
+      1.2000000476837158
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 16,
+     "resolved": {
+      "path_id": 16,
+      "name": "PointNoise",
+      "width": 128,
+      "height": 128,
+      "format": "R8",
+      "png": "PointNoise.png",
+      "npy": "PointNoise_raw.npy",
+      "extracted": true
+     },
+     "resolve_error": null
+    }
+   },
+   "pptr": {
+    "_ComposeRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisplaceMap": {
+     "file_id": 0,
+     "path_id": 29,
+     "resolved_type": "Texture2D",
+     "resolved_texture": "BlockNoise1",
+     "resolved_png": "BlockNoise1.png",
+     "resolve_error": null
+    },
+    "_SparkMap": {
+     "file_id": 0,
+     "path_id": 16,
+     "resolved_type": "Texture2D",
+     "resolved_texture": "PointNoise",
+     "resolved_png": "PointNoise.png",
+     "resolve_error": null
+    }
+   },
+   "valid_keywords": [],
+   "invalid_keywords": [
+    "_RENDERPART_FILL"
+   ],
+   "custom_render_queue": -1,
+   "lightmap_flags": 4,
+   "enable_instancing": false,
+   "double_sided_gi": false
+  },
+  "EdgeMask": {
+   "path_id": 9,
+   "name": "EdgeMask",
+   "shader": "Unlit/EdgeMask",
+   "shader_pptr": {
+    "file_id": 0,
+    "path_id": 32
+   },
+   "shader_pptr_resolved": true,
+   "shader_pptr_error": null,
+   "shader_property_names": [
+    "_MainTex",
+    "_ComposeRT"
+   ],
+   "floats": {
+    "_BumpScale": 1.0,
+    "_Cutoff": 0.5,
+    "_DetailNormalMapScale": 1.0,
+    "_DstBlend": 0.0,
+    "_GlossMapScale": 1.0,
+    "_Glossiness": 0.5,
+    "_GlossyReflections": 1.0,
+    "_Metallic": 0.0,
+    "_Mode": 0.0,
+    "_OcclusionStrength": 1.0,
+    "_Parallax": 0.019999999552965164,
+    "_SmoothnessTextureChannel": 0.0,
+    "_SpecularHighlights": 1.0,
+    "_SrcBlend": 1.0,
+    "_UVSec": 0.0,
+    "_ZWrite": 1.0
+   },
+   "colors": {
+    "_Color": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_EmissionColor": {
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    }
+   },
+   "ints": {},
+   "textures": {
+    "_ComposeRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_MainTex": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "pptr": {
+    "_ComposeRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_MainTex": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "valid_keywords": [],
+   "invalid_keywords": [],
+   "custom_render_queue": -1,
+   "lightmap_flags": 4,
+   "enable_instancing": false,
+   "double_sided_gi": false
+  },
+  "ReadyBlock": {
+   "path_id": 10,
+   "name": "ReadyBlock",
+   "shader": "Unlit/ReadyBlock",
+   "shader_pptr": {
+    "file_id": 0,
+    "path_id": 34
+   },
+   "shader_pptr_resolved": true,
+   "shader_pptr_error": null,
+   "shader_property_names": [
+    "_ComposeRT",
+    "_DisabledNormalBlockRT",
+    "_DisabledSubtractBlockRT",
+    "_ShineSpeed",
+    "_ShineBrightness",
+    "_ShineColor"
+   ],
+   "floats": {
+    "PixelSnap": 0.0,
+    "_BumpScale": 1.0,
+    "_Cutoff": 0.5,
+    "_DetailNormalMapScale": 1.0,
+    "_DstBlend": 0.0,
+    "_EnableExternalAlpha": 0.0,
+    "_GlossMapScale": 1.0,
+    "_Glossiness": 0.5,
+    "_GlossyReflections": 1.0,
+    "_Metallic": 0.0,
+    "_Mode": 0.0,
+    "_OcclusionStrength": 1.0,
+    "_Parallax": 0.019999999552965164,
+    "_ShineBrightness": 0.11999999731779099,
+    "_ShineSpeed": 37.900001525878906,
+    "_SmoothnessTextureChannel": 0.0,
+    "_SpecularHighlights": 1.0,
+    "_SrcBlend": 1.0,
+    "_UVSec": 0.0,
+    "_ZWrite": 1.0
+   },
+   "colors": {
+    "_Color": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_EmissionColor": {
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    },
+    "_Flip": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_RendererColor": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_ShineColor": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    }
+   },
+   "ints": {},
+   "textures": {
+    "_ComposeRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisabledNormalBlockRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisabledSubtractBlockRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "pptr": {
+    "_ComposeRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisabledNormalBlockRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    },
+    "_DisabledSubtractBlockRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "valid_keywords": [],
+   "invalid_keywords": [],
+   "custom_render_queue": -1,
+   "lightmap_flags": 4,
+   "enable_instancing": false,
+   "double_sided_gi": false
+  },
+  "SubtractBlockBlender": {
+   "path_id": 11,
+   "name": "SubtractBlockBlender",
+   "shader": "Unlit/SubtractBlockBlender",
+   "shader_pptr": {
+    "file_id": 0,
+    "path_id": 33
+   },
+   "shader_pptr_resolved": true,
+   "shader_pptr_error": null,
+   "shader_property_names": [
+    "_MainTex",
+    "_ClampThresholdLow",
+    "_ClampThresholdHigh"
+   ],
+   "floats": {
+    "_BUILTIN_QueueControl": 0.0,
+    "_BUILTIN_QueueOffset": 0.0,
+    "_BumpScale": 1.0,
+    "_ClampThresholdHigh": 0.11999999731779099,
+    "_ClampThresholdLow": 0.09000000357627869,
+    "_Cutoff": 0.5,
+    "_DetailNormalMapScale": 1.0,
+    "_DstBlend": 0.0,
+    "_GlossMapScale": 1.0,
+    "_Glossiness": 0.5,
+    "_GlossyReflections": 1.0,
+    "_Metallic": 0.0,
+    "_Mode": 0.0,
+    "_OcclusionStrength": 1.0,
+    "_Parallax": 0.019999999552965164,
+    "_SmoothnessTextureChannel": 0.0,
+    "_SpecularHighlights": 1.0,
+    "_SrcBlend": 1.0,
+    "_UVSec": 0.0,
+    "_ZWrite": 1.0
+   },
+   "colors": {
+    "_Color": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_EmissionColor": {
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    }
+   },
+   "ints": {},
+   "textures": {
+    "_MainTex": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "pptr": {
+    "_MainTex": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "valid_keywords": [],
+   "invalid_keywords": [],
+   "custom_render_queue": -1,
+   "lightmap_flags": 4,
+   "enable_instancing": false,
+   "double_sided_gi": false
+  },
+  "TouchEffect": {
+   "path_id": 12,
+   "name": "TouchEffect",
+   "shader": "Unlit/TouchEffect",
+   "shader_pptr": {
+    "file_id": 0,
+    "path_id": 31
+   },
+   "shader_pptr_resolved": true,
+   "shader_pptr_error": null,
+   "shader_property_names": [
+    "_TouchHoverRT",
+    "_DisplaceMap",
+    "_DisplaceSpeed",
+    "_DisplaceStrength",
+    "_DisplaceDirection",
+    "_NoiseMap",
+    "_NoiseTint",
+    "_NoiseRadius",
+    "_NoiseSmoothness",
+    "_NoiseEvoSpeed",
+    "_NoiseDirChangeSpeed",
+    "_NoiseDisplaceStrength",
+    "_SDFCellSize",
+    "_SDFSmoothness",
+    "_SDFFalloff",
+    "_SDFMoveSpeed",
+    "_GlowColor",
+    "_BackgroundPixelScale"
+   ],
+   "floats": {
+    "_BackgroundPixelScale": 8.0,
+    "_BumpScale": 1.0,
+    "_Cutoff": 0.5,
+    "_DetailNormalMapScale": 1.0,
+    "_DisplaceSpeed": 2.9000000953674316,
+    "_DisplaceStrength": 0.07999999821186066,
+    "_DstBlend": 0.0,
+    "_GlossMapScale": 1.0,
+    "_Glossiness": 0.5,
+    "_GlossyReflections": 1.0,
+    "_Metallic": 0.0,
+    "_Mode": 0.0,
+    "_NoiseDirChangeSpeed": 60.0,
+    "_NoiseDisplaceStrength": 1.0,
+    "_NoiseEaseGap": 0.10000000149011612,
+    "_NoiseEvoSpeed": 0.029999999329447746,
+    "_NoiseRadius": 0.47999998927116394,
+    "_NoiseSmoothness": 1.0,
+    "_OcclusionStrength": 1.0,
+    "_Parallax": 0.019999999552965164,
+    "_SDFCellSize": 0.10999999940395355,
+    "_SDFFalloff": 0.3400000035762787,
+    "_SDFMoveSpeed": 9.300000190734863,
+    "_SDFSmoothness": 0.6299999952316284,
+    "_SmoothnessTextureChannel": 0.0,
+    "_SpecularHighlights": 1.0,
+    "_SrcBlend": 1.0,
+    "_UVSec": 0.0,
+    "_ZWrite": 1.0
+   },
+   "colors": {
+    "_Color": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 1.0,
+     "a": 1.0
+    },
+    "_DisplaceDirection": {
+     "r": 1.0,
+     "g": 1.0,
+     "b": 0.0,
+     "a": 0.0
+    },
+    "_EmissionColor": {
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    },
+    "_GlowColor": {
+     "r": 1.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    },
+    "_NoiseTint": {
+     "r": 1.0,
+     "g": 0.0,
+     "b": 0.0,
+     "a": 1.0
+    }
+   },
+   "ints": {},
+   "textures": {
+    "_DisplaceMap": {
+     "scale": [
+      0.550000011920929,
+      0.30000001192092896
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 29,
+     "resolved": {
+      "path_id": 29,
+      "name": "BlockNoise1",
+      "width": 256,
+      "height": 256,
+      "format": "R8",
+      "png": "BlockNoise1.png",
+      "npy": "BlockNoise1_raw.npy",
+      "extracted": true
+     },
+     "resolve_error": null
+    },
+    "_NoiseMap": {
+     "scale": [
+      1.5,
+      1.4600000381469727
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 14,
+     "resolved": {
+      "path_id": 14,
+      "name": "FD_Noise_00000",
+      "width": 256,
+      "height": 256,
+      "format": "RGB565",
+      "png": "FD_Noise_00000.png",
+      "npy": "FD_Noise_00000_raw.npy",
+      "extracted": true
+     },
+     "resolve_error": null
+    },
+    "_TouchHoverRT": {
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "file_id": 0,
+     "path_id": 0,
+     "resolved": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "pptr": {
+    "_DisplaceMap": {
+     "file_id": 0,
+     "path_id": 29,
+     "resolved_type": "Texture2D",
+     "resolved_texture": "BlockNoise1",
+     "resolved_png": "BlockNoise1.png",
+     "resolve_error": null
+    },
+    "_NoiseMap": {
+     "file_id": 0,
+     "path_id": 14,
+     "resolved_type": "Texture2D",
+     "resolved_texture": "FD_Noise_00000",
+     "resolved_png": "FD_Noise_00000.png",
+     "resolve_error": null
+    },
+    "_TouchHoverRT": {
+     "file_id": 0,
+     "path_id": 0,
+     "resolved_type": null,
+     "resolved_texture": null,
+     "resolved_png": null,
+     "resolve_error": "m_PathID=0 (null PPtr: the property is unassigned in the bundle; such slots are RenderTextures bound at runtime by the C# code)"
+    }
+   },
+   "valid_keywords": [],
+   "invalid_keywords": [],
+   "custom_render_queue": -1,
+   "lightmap_flags": 4,
+   "enable_instancing": false,
+   "double_sided_gi": false
+  }
+ },
+ "textures": [
+  {
+   "path_id": 13,
+   "name": "DragHL",
+   "width": 1089,
+   "height": 160,
+   "format_id": 4,
+   "format": "RGBA32",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 696960,
+   "block_area": false,
+   "png": null,
+   "npy": null,
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGBA",
+   "decoded_size": [
+    1089,
+    160
+   ]
+  },
+  {
+   "path_id": 14,
+   "name": "FD_Noise_00000",
+   "width": 256,
+   "height": 256,
+   "format_id": 7,
+   "format": "RGB565",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 131072,
+   "block_area": true,
+   "png": "FD_Noise_00000.png",
+   "npy": "FD_Noise_00000_raw.npy",
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGB",
+   "decoded_size": [
+    256,
+    256
+   ],
+   "raw_source": "single-channel storage (format 7); channel R of the decoded image / 255, no gamma conversion",
+   "raw_shape": [
+    256,
+    256
+   ],
+   "raw_dtype": "float32",
+   "raw_min": 0.0,
+   "raw_max": 0.9333333373069763,
+   "raw_mean": 0.4540804326534271
+  },
+  {
+   "path_id": 15,
+   "name": "Block",
+   "width": 32,
+   "height": 32,
+   "format_id": 63,
+   "format": "R8",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 1024,
+   "block_area": true,
+   "png": "Block.png",
+   "npy": "Block_raw.npy",
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGB",
+   "decoded_size": [
+    32,
+    32
+   ],
+   "raw_source": "single-channel storage (format 63); channel R of the decoded image / 255, no gamma conversion",
+   "raw_shape": [
+    32,
+    32
+   ],
+   "raw_dtype": "float32",
+   "raw_min": 1.0,
+   "raw_max": 1.0,
+   "raw_mean": 1.0
+  },
+  {
+   "path_id": 16,
+   "name": "PointNoise",
+   "width": 128,
+   "height": 128,
+   "format_id": 63,
+   "format": "R8",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 16384,
+   "block_area": true,
+   "png": "PointNoise.png",
+   "npy": "PointNoise_raw.npy",
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGB",
+   "decoded_size": [
+    128,
+    128
+   ],
+   "raw_source": "single-channel storage (format 63); channel R of the decoded image / 255, no gamma conversion",
+   "raw_shape": [
+    128,
+    128
+   ],
+   "raw_dtype": "float32",
+   "raw_min": 0.0,
+   "raw_max": 0.7803921699523926,
+   "raw_mean": 0.018653301522135735
+  },
+  {
+   "path_id": 17,
+   "name": "Flick2",
+   "width": 989,
+   "height": 200,
+   "format_id": 4,
+   "format": "RGBA32",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 791200,
+   "block_area": false,
+   "png": null,
+   "npy": null,
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGBA",
+   "decoded_size": [
+    989,
+    200
+   ]
+  },
+  {
+   "path_id": 18,
+   "name": "Tap2HL",
+   "width": 1089,
+   "height": 200,
+   "format_id": 4,
+   "format": "RGBA32",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 871200,
+   "block_area": false,
+   "png": null,
+   "npy": null,
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGBA",
+   "decoded_size": [
+    1089,
+    200
+   ]
+  },
+  {
+   "path_id": 19,
+   "name": "Flick2HL",
+   "width": 1089,
+   "height": 300,
+   "format_id": 4,
+   "format": "RGBA32",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 1306800,
+   "block_area": false,
+   "png": null,
+   "npy": null,
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGBA",
+   "decoded_size": [
+    1089,
+    300
+   ]
+  },
+  {
+   "path_id": 20,
+   "name": "Hold2",
+   "width": 989,
+   "height": 2000,
+   "format_id": 4,
+   "format": "RGBA32",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 7912000,
+   "block_area": false,
+   "png": null,
+   "npy": null,
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGBA",
+   "decoded_size": [
+    989,
+    2000
+   ]
+  },
+  {
+   "path_id": 21,
+   "name": "Drag (1)",
+   "width": 989,
+   "height": 60,
+   "format_id": 4,
+   "format": "RGBA32",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 237360,
+   "block_area": false,
+   "png": null,
+   "npy": null,
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGBA",
+   "decoded_size": [
+    989,
+    60
+   ]
+  },
+  {
+   "path_id": 22,
+   "name": "Round10_Blur4",
+   "width": 44,
+   "height": 44,
+   "format_id": 4,
+   "format": "RGBA32",
+   "mip_count": 1,
+   "is_readable": true,
+   "stored_bytes": 7744,
+   "block_area": false,
+   "png": null,
+   "npy": null,
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGBA",
+   "decoded_size": [
+    44,
+    44
+   ]
+  },
+  {
+   "path_id": 23,
+   "name": "Hold2HL",
+   "width": 1062,
+   "height": 2048,
+   "format_id": 4,
+   "format": "RGBA32",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 8699904,
+   "block_area": false,
+   "png": null,
+   "npy": null,
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGBA",
+   "decoded_size": [
+    1062,
+    2048
+   ]
+  },
+  {
+   "path_id": 24,
+   "name": "百鬼夜行-Level",
+   "width": 179,
+   "height": 40,
+   "format_id": 4,
+   "format": "RGBA32",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 28640,
+   "block_area": false,
+   "png": null,
+   "npy": null,
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGBA",
+   "decoded_size": [
+    179,
+    40
+   ]
+  },
+  {
+   "path_id": 25,
+   "name": "Flick100pix higt",
+   "width": 989,
+   "height": 200,
+   "format_id": 4,
+   "format": "RGBA32",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 791200,
+   "block_area": false,
+   "png": null,
+   "npy": null,
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGBA",
+   "decoded_size": [
+    989,
+    200
+   ]
+  },
+  {
+   "path_id": 26,
+   "name": "NoteRing",
+   "width": 512,
+   "height": 512,
+   "format_id": 47,
+   "format": "ETC2_RGBA8",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 262144,
+   "block_area": false,
+   "png": null,
+   "npy": null,
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGBA",
+   "decoded_size": [
+    512,
+    512
+   ]
+  },
+  {
+   "path_id": 27,
+   "name": "打歌界面与暂停 素材",
+   "width": 1920,
+   "height": 1080,
+   "format_id": 47,
+   "format": "ETC2_RGBA8",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 2073600,
+   "block_area": false,
+   "png": null,
+   "npy": null,
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGBA",
+   "decoded_size": [
+    1920,
+    1080
+   ]
+  },
+  {
+   "path_id": 28,
+   "name": "Tap",
+   "width": 989,
+   "height": 100,
+   "format_id": 4,
+   "format": "RGBA32",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 395600,
+   "block_area": false,
+   "png": null,
+   "npy": null,
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGBA",
+   "decoded_size": [
+    989,
+    100
+   ]
+  },
+  {
+   "path_id": 29,
+   "name": "BlockNoise1",
+   "width": 256,
+   "height": 256,
+   "format_id": 63,
+   "format": "R8",
+   "mip_count": 1,
+   "is_readable": false,
+   "stored_bytes": 65536,
+   "block_area": true,
+   "png": "BlockNoise1.png",
+   "npy": "BlockNoise1_raw.npy",
+   "decoded": true,
+   "error": null,
+   "decoded_mode": "RGB",
+   "decoded_size": [
+    256,
+    256
+   ],
+   "raw_source": "single-channel storage (format 63); channel R of the decoded image / 255, no gamma conversion",
+   "raw_shape": [
+    256,
+    256
+   ],
+   "raw_dtype": "float32",
+   "raw_min": 0.0470588244497776,
+   "raw_max": 0.9450980424880981,
+   "raw_mean": 0.5041477680206299
+  }
+ ]
+}

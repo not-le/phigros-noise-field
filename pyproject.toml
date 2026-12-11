@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phigros-noise-field"
+version = "1.0.0"
+description = "Standalone renderer for Phigros 'noise field' (BlockArea) overlays"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "not-le" }]
+keywords = ["phigros", "rhythm-game", "reverse-engineering", "rendering", "numpy"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Multimedia :: Graphics",
+    "Intended Audience :: Developers",
+]
+dependencies = ["numpy>=1.22", "pillow>=9.0"]
+
+[project.optional-dependencies]
+fast = ["opencv-python-headless>=4.5"]
+video = ["av>=10.0"]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/not-le/phigros-noise-field"
+
+[tool.setuptools]
+packages = ["noisefield"]

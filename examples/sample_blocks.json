@@ -1,0 +1,55 @@
+{
+  "_comment": "示例用「噪域」数据（blockAreaList），**全部为人工合成**，不是任何官方谱面的内容；字段与官方谱面 JSON 同构，可直接替换成真实谱面的 blockAreaList。",
+  "blockAreaList": [
+    {
+      "topRightPercentage": { "x": 0.72, "y": 0.78 },
+      "bottomLeftPercentage": { "x": 0.28, "y": 0.22 },
+      "appearTime": 0.0,
+      "enableTime": 0.6,
+      "disableTime": 3.6,
+      "disappearTime": 4.4,
+      "isSubtract": false,
+      "moveEvents": [
+        { "time": 0.0, "endPosition": { "x": 0.5, "y": 0.5 }, "easeType": 0 },
+        { "time": 1.8, "endPosition": { "x": 0.34, "y": 0.58 }, "easeType": 6 },
+        { "time": 3.4, "endPosition": { "x": 0.66, "y": 0.42 }, "easeType": 6 }
+      ],
+      "scaleEvents": [
+        { "time": 0.6, "scale": { "x": 0.6, "y": 0.6 }, "anchor": { "x": 0.5, "y": 0.5 }, "easeType": 0 },
+        { "time": 1.6, "scale": { "x": 1.5, "y": 1.5 }, "anchor": { "x": 0.5, "y": 0.5 }, "easeType": 5 },
+        { "time": 3.2, "scale": { "x": 0.8, "y": 1.2 }, "anchor": { "x": 0.5, "y": 0.5 }, "easeType": 5 }
+      ],
+      "rotateEvents": [
+        { "time": 1.2, "rotation": 0.0, "anchor": { "x": 0.5, "y": 0.5 }, "easeType": 0 },
+        { "time": 3.4, "rotation": 32.0, "anchor": { "x": 0.5, "y": 0.5 }, "easeType": 6 }
+      ]
+    },
+    {
+      "topRightPercentage": { "x": 0.46, "y": 1.0 },
+      "bottomLeftPercentage": { "x": 0.0, "y": 0.0 },
+      "appearTime": 0.0,
+      "enableTime": 0.0,
+      "disableTime": 5.2,
+      "disappearTime": 5.6,
+      "isSubtract": true,
+      "moveEvents": [],
+      "scaleEvents": [],
+      "rotateEvents": []
+    },
+    {
+      "topRightPercentage": { "x": 0.94, "y": 0.36 },
+      "bottomLeftPercentage": { "x": 0.62, "y": 0.08 },
+      "appearTime": 2.0,
+      "enableTime": 2.4,
+      "disableTime": 5.0,
+      "disappearTime": 5.6,
+      "isSubtract": false,
+      "moveEvents": [
+        { "time": 2.4, "endPosition": { "x": 0.78, "y": 0.22 }, "easeType": 0 },
+        { "time": 4.8, "endPosition": { "x": 0.78, "y": 0.56 }, "easeType": 4 }
+      ],
+      "scaleEvents": [],
+      "rotateEvents": []
+    }
+  ]
+}

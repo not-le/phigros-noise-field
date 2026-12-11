@@ -1,0 +1,177 @@
+# 噪域渲染 · Phigros `BlockArea` 独立实现
+
+把 Phigros 谱面里顶层的 **`blockAreaList`（俗称「噪域」/ 方块障碍区）** 渲染成屏幕上的
+红雾、颗粒、闪光与描边遮罩，并叠加到任意 RGB 帧上。
+
+纯 CPU 实现（`numpy` + `Pillow`，可选 `opencv-python` 加速），**不依赖任何渲染器主干**：
+输入是一帧 `(H, W, 3) uint8`，输出还是同一帧，适合直接接进自己的播放器 / 录屏 / 预览工具。
+
+![预览](docs/preview.png)
+
+> 上图：示例数据在 t = 0.9 s / 2.4 s / 4.2 s 的三帧。左下的洞是被 `isSubtract` 块挖掉的，
+> 右上是 `moveEvents` + `scaleEvents` + `rotateEvents` 中正在移动的块。
+
+## 特性
+
+* **按官方链路逐 Pass 复刻**：7 台相机 / 13 张 RenderTexture / 6 个材质，公式逐行来自
+  反汇编 + shader 原文（见 [docs/ALGORITHM.md](docs/ALGORITHM.md)），不是观感近似。
+* 完整事件语义：`appearTime` / `enableTime` / `disableTime` / `disappearTime`、
+  `moveEvents`（`endPosition`）、`scaleEvents`（`scale` + `anchor`）、
+  `rotateEvents`（`rotation` + `anchor`）、`isSubtract`，以及官方 16 种缓动。
+* 官方贴图语义：`FD_Noise_00000`（噪声）、`PointNoise`（白点/闪光）、`BlockNoise1`
+  （位移场 + 颗粒）、`Block`（描边/遮罩），全部按 APK 里读出的 `FilterMode` / `WrapMode`
+  采样（Point + Mirror/Clamp）。
+* **确定性**：同一 `(frame, blocks, t, w, h)` 逐字节一致，方便做帧级回归测试。
+* 缺失贴图时自动退回固定种子的程序化噪声，不会崩。
+
+## 安装
+
+```bash
+git clone https://github.com/<your-name>/phigros-noise-field.git
+cd phigros-noise-field
+pip install numpy pillow            # 必需
+pip install opencv-python-headless  # 可选：remap/缩放快 ~10 倍
+pip install av                      # 可选：examples/render_clip.py 直接出 mp4
+```
+
+或用 pip 装成本地包：
+
+```bash
+pip install -e .
+```
+
+## 快速开始
+
+```python
+import numpy as np
+from noisefield import apply_frame
+
+# 谱面 JSON 里的 blockAreaList 原样传进来（list[dict]）
+blocks = [
+    {
+        "topRightPercentage":   {"x": 0.72, "y": 0.78},
+        "bottomLeftPercentage": {"x": 0.28, "y": 0.22},
+        "appearTime": 0.0, "enableTime": 0.6, "disableTime": 3.6, "disappearTime": 4.4,
+        "isSubtract": False,
+        "moveEvents":   [{"time": 0.0, "endPosition": {"x": 0.5, "y": 0.5}}],
+        "scaleEvents":  [],
+        "rotateEvents": [],
+    },
+]
+
+frame = np.zeros((1080, 1920, 3), np.uint8)   # 你渲染好的一帧
+out   = apply_frame(frame, blocks, t=1.5)    # t = 谱面时间（秒）
+```
+
+逐帧渲染同一张谱面时用带缓存的渲染器（更快）：
+
+```python
+from noisefield import make_renderer
+
+r = make_renderer(blocks, offset=-0.08)      # offset = 谱面 offset（秒）
+for i in range(300):
+    frame = r.draw(frame, t=i / 60.0)        # 原地绘制并返回
+```
+
+跑仓库自带示例：
+
+```bash
+python examples/render_still.py --t 2.4 --out out/still.png
+python examples/render_clip.py  --t0 0.6 --t1 5.4 --fps 30 --out out/clip.mp4
+python tests/test_smoke.py                   # 冒烟测试，无第三方测试框架依赖
+```
+
+## API
+
+| 名字 | 说明 |
+|---|---|
+| `Chart(block_area_list, offset=0.0)` | 最小谱面容器（只需要 `blockAreaList` 与 `offset`） |
+| `apply_frame(frame, blocks, t, projector=None, noise_mode="on")` | 纯函数：返回叠加噪域后的**新帧** |
+| `make_renderer(blocks, offset=0.0, noise_mode="on")` | 带缓存的 `BlockAreaRenderer` |
+| `renderer.draw(frame, tc, noise_mode=None)` | 原地绘制，`tc` 为**已含 offset** 的谱面时间 |
+| `renderer.samples(tc, w, h)` | 该时刻活动块的几何采样（调试用） |
+| `parse_block_areas(raw_list)` | `blockAreaList` → `BlockArea` 列表（容错，坏块跳过） |
+| `block_state(block, t)` | 某时刻状态：`appear` / `enable` / `disable` / `None` |
+| `set_asset_dir(path)` | 换贴图目录（也可用环境变量 `NOISEFIELD_ASSETS`） |
+
+`noise_mode`：`on` 强制叠加 / `auto` 谱面没有噪域时自动跳过 / `off` 直接返回原帧。
+
+## 数据与贴图
+
+```
+assets/block/
+├── materials.json            # 从 APK 材质里读出的 uniform 真值（ActiveBlock / BlockCompose）
+├── BlockNoise1_raw.npy       # 256² 位移场 + 颗粒（float32, 0..1）
+├── FD_Noise_00000_raw.npy    # 256² 噪声（float32, 0..1）
+├── PointNoise_raw.npy        # 128² 白点/闪光（float32, 0..1）
+└── Block_raw.npy             # 32² 描边遮罩（float32, 0..1）
+```
+
+* 贴图是**逐位精确**的 0..1 浮点缓存；想换成自己从 APK 导出的 PNG，把同名 PNG 丢进
+  `assets/block/` 并在代码里删掉 `.npy`（或 `set_asset_dir()` 指到新目录），
+  加载器会退到 `png / 255`（8 bit 量化，差 ≤ 1/255）。
+* `materials.json` 里的 `floats` / `colors` 会覆盖代码内的缺省参数；删掉它也能跑（用内置缺省）。
+
+## 与官方链路的对应
+
+| 官方（`BlockRender`） | 本仓库 |
+|---|---|
+| `normalBlockCamera` / `subtractBlockCamera` | `field.block_compose_pass0` |
+| `disabledNormal/SubtractBlockCamera`（ReadyBlock） | `field.block_compose_pass1` |
+| `BlockCompose` 材质两 Pass | `field.block_compose_pass0/1` |
+| `EdgeMask` + 9 邻域膨胀 | `field.edge_mask` |
+| `ActiveBlock` 全屏合成（含 sceneColor 颗粒、spark 白点） | `field.active_block` / `apply_block_field` |
+| `UpdateBlockInfo` / `Interpolate*Event` | `area.block_state` / `area.sample_block` |
+
+细节、公式与证据见 [docs/ALGORITHM.md](docs/ALGORITHM.md)。
+
+> 源码注释里出现的 `audit/…`、`[F:nnn]` 是本实现追溯用的**内部取证文件名**与 GLSL 行号，
+> 仓库内不复现这些文件；取证方法与关键地址见 [docs/PROVENANCE.md](docs/PROVENANCE.md)。
+
+## 已知差异
+
+* 官方 RT 是 `R16G16B16A16_SFloat`（半浮点），这里是 `float32`：数值精度更高，输出可能
+  在阈值附近有 ≤1/255 的差。
+* `touchBlockRT`（手指触摸交互）只保留了数据通路，示例里不触发。
+* GPU 路径（`noisefield/field_gpu.py`）提供 GLSL 源码生成 + numpy 参考实现，**不**包含
+  GL 上下文管理；需要自己按 `gpu_inputs()` 的返回值上传 uniform。
+* 本仓库只含噪域，不含音符/判定线/后处理等渲染器其它部分。
+
+## 性能
+
+单线程 CPU（Ryzen 级 CPU，示例 3 个同时活动的块）：
+
+| 分辨率 | 每帧耗时 |
+|---|---|
+| 1280×720 | ≈ 190 ms |
+| 1920×1080 | ≈ 420 ms |
+
+块 RT 都在 1/8 分辨率上算，耗时主要在最后几趟全分辨率合成；装 `opencv-python` 会更快。
+需要更高帧率时建议只对**有噪域活动的时间段**调用（`should_render("auto", chart)`）。
+
+## 目录结构
+
+```
+noisefield/__init__.py    公开 API（Chart / apply_frame / make_renderer / set_asset_dir）
+noisefield/area.py        解析 blockAreaList、状态机/事件采样、CPU 光栅化与缓存
+noisefield/field.py       4 路 RT + BlockCompose 两 Pass + EdgeMask + ActiveBlock 合成
+noisefield/field_gpu.py   GLSL 生成 + numpy 参考实现（可选 GPU 路径）
+assets/block/             材质参数 + 4 张官方贴图（0..1 浮点）
+examples/                 单帧 / 视频 / 示例数据
+docs/ALGORITHM.md         逐 Pass 算法与坐标/采样约定
+docs/PROVENANCE.md        这些常量是怎么从游戏里读出来的（方法与地址）
+tests/test_smoke.py       冒烟测试
+```
+
+## 素材来源与版权
+
+* 代码与文档为原创（MIT）。其中涉及的游戏内部数值、材质参数与 4 张贴图是从
+  **Phigros 4.1.0.1（Android, arm64）** 的安装包里读出的，用于**互操作与逆向研究**；
+  这些素材的版权归 **Pigeon Games / Phigros 开发组**，本仓库不以素材作为主要交付物，
+  也不代表官方立场。若版权方有异议，删掉 `assets/block/` 里的贴图即可——代码会退回
+  程序化噪声（观感不同但能跑）。
+* 示例数据 `examples/sample_blocks.json` 为人工合成，不含任何官方谱面内容。
+
+## 协议
+
+[MIT](LICENSE) © 2026 not-le

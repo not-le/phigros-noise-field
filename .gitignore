@@ -1,0 +1,22 @@
+# 渲染产物 / 缓存
+out/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 测试产物
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 本地素材覆盖目录（如果把从 APK 导出的贴图放这里）
+local_assets/
